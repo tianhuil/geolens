@@ -2,6 +2,7 @@
 
 import asyncio
 import ipaddress
+import os
 import re
 import socket
 from types import ModuleType
@@ -47,6 +48,8 @@ _EXTRA_BLOCKED_NETWORKS: tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ..
 def _is_blocked_ip(
     ip: ipaddress.IPv4Address | ipaddress.IPv6Address,
 ) -> bool:
+    if os.getenv("GEOLENS_E2E_ALLOW_PRIVATE_OAUTH_ENDPOINTS") == "true":
+        return False
     if (
         ip.is_private
         or ip.is_loopback
